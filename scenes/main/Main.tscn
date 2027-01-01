@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/MapGenerator.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/camera/RTSCameraController.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HudG1.tscn" id="3_hud"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_1"]
+rayleigh_coefficient = 2.0
+mie_coefficient = 0.008
+mie_eccentricity = 0.8
+turbidity = 12.0
+sun_disk_scale = 1.5
+ground_color = Color(0.18, 0.24, 0.16, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("PhysicalSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+tonemap_mode = 3
+tonemap_exposure = 1.05
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.15
+fog_enabled = true
+fog_light_color = Color(0.68, 0.78, 0.82, 1)
+fog_density = 0.0022
+fog_sky_affect = 0.45
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.492404, 0.413176, 0, 0.642788, 0.766044, -0.642788, -0.586824, 0.492404, 0, 80, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_max_distance = 220.0
+
+[node name="World" type="Node3D" parent="."]
+script = ExtResource("1_map")
+
+[node name="RTSCameraRig" type="Node3D" parent="."]
+script = ExtResource("2_cam")
+
+[node name="Pivot" type="Node3D" parent="RTSCameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="RTSCameraRig/Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 52)
+fov = 52.0
+far = 650.0
+
+[node name="HudG1" parent="." instance=ExtResource("3_hud")]

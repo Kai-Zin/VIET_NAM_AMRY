@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/HudG1Controller.gd" id="1_hud"]
+
+[node name="HudG1" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 24
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="InfoPanel" type="PanelContainer" parent="MarginContainer/TopBar"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/TopBar/InfoPanel"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/TopBar/InfoPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "VIETNAM COMMAND 3D"
+
+[node name="FpsLabel" type="Label" parent="MarginContainer/TopBar/InfoPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "FPS: 60 | G1 3D Foundation"
+
+[node name="Spacer" type="Control" parent="MarginContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ControlsPanel" type="PanelContainer" parent="MarginContainer/TopBar"]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/TopBar/ControlsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="QualityLabel" type="Label" parent="MarginContainer/TopBar/ControlsPanel/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Đồ họa:"
+
+[node name="QualityOption" type="OptionButton" parent="MarginContainer/TopBar/ControlsPanel/HBox"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="ResetCamButton" type="Button" parent="MarginContainer/TopBar/ControlsPanel/HBox"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Reset Camera"
