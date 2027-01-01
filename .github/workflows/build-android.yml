@@ -44,16 +44,7 @@ jobs:
           echo "Detected ANDROID_PATH=$ANDROID_PATH"
           mkdir -p "$HOME/.config/godot"
           for cfg in "$HOME/.config/godot/editor_settings-4.tres" "$HOME/.config/godot/editor_settings-4.3.tres"; do
-            cat <<EOF > "$cfg"
-[gd_resource type="EditorSettings" format=3]
-
-[resource]
-export/android/java_sdk_path = "$JAVA_PATH"
-export/android/android_sdk_path = "$ANDROID_PATH"
-export/android/debug_keystore = "$HOME/.android/debug.keystore"
-export/android/debug_keystore_user = "androiddebugkey"
-export/android/debug_keystore_pass = "android"
-EOF
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$JAVA_PATH" "$ANDROID_PATH" "$HOME/.android/debug.keystore" > "$cfg"
           done
 
       - name: Export Android APK
