@@ -1,12 +1,12 @@
 ; Engine configuration file.
-; Godot 4.3 - Vietnam Command 3D (Phase G1)
+; Godot 4.3 - Vietnam Command 3D (G1 + G1.1 Graphics Prototype)
 
 config_version=5
 
 [application]
 
 config/name="Vietnam Command 3D"
-run/main_scene="res://scenes/main/Main.tscn"
+run/main_scene="res://scenes/prototype/GraphicsPrototype.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
 config/icon="res://icon.svg"
 
@@ -32,6 +32,10 @@ pointing/emulate_touch_from_mouse=false
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
 textures/vram_compression/import_etc2_astc=true
+textures/default_filters/anisotropic_filtering_level=4
 anti_aliasing/quality/msaa_3d=2
-lights_and_shadows/directional_shadow/size=2048
-lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+anti_aliasing/quality/screen_space_aa=0
+scaling_3d/scale=1.0
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/directional_shadow/16_bits=false

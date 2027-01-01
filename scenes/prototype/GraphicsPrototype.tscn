@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/prototype/GraphicsPrototypeRoot.gd" id="1_root"]
+[ext_resource type="Script" path="res://scripts/prototype/PrototypeCameraController.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/prototype/GraphicsDebugHUD.tscn" id="3_hud"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_G11"]
+rayleigh_coefficient = 1.8
+mie_coefficient = 0.006
+mie_eccentricity = 0.78
+turbidity = 9.0
+sun_disk_scale = 1.0
+ground_color = Color(0.16, 0.18, 0.14, 1)
+
+[sub_resource type="Sky" id="Sky_G11"]
+sky_material = SubResource("PhysicalSkyMaterial_G11")
+
+[sub_resource type="Environment" id="Environment_G11"]
+background_mode = 2
+sky = SubResource("Sky_G11")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.38
+ambient_light_energy = 0.48
+tonemap_mode = 3
+tonemap_exposure = 0.92
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 1.8
+ssao_intensity = 1.45
+glow_enabled = false
+fog_enabled = true
+fog_light_color = Color(0.58, 0.64, 0.67, 1)
+fog_density = 0.0009
+fog_sky_affect = 0.35
+adjustment_enabled = true
+adjustment_brightness = 0.98
+adjustment_contrast = 1.06
+adjustment_saturation = 0.84
+
+[node name="GraphicsPrototype" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_G11")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.45399, 0.350485, 0, 0.610865, 0.791735, -0.573576, -0.648551, 0.500391, 0, 120, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.45
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 1.2
+directional_shadow_mode = 2
+directional_shadow_split_1 = 0.12
+directional_shadow_split_2 = 0.32
+directional_shadow_split_3 = 0.62
+directional_shadow_max_distance = 320.0
+
+[node name="PrototypeCameraRig" type="Node3D" parent="."]
+script = ExtResource("2_cam")
+
+[node name="Pivot" type="Node3D" parent="PrototypeCameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="PrototypeCameraRig/Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 68)
+fov = 46.0
+near = 0.5
+far = 1100.0
+
+[node name="GraphicsDebugHUD" parent="." instance=ExtResource("3_hud")]

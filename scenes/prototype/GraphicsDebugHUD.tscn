@@ -1,0 +1,97 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/prototype/GraphicsDebugHUD.gd" id="1_dbg"]
+
+[node name="GraphicsDebugHUD" type="CanvasLayer"]
+script = ExtResource("1_dbg")
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 410.0
+offset_bottom = 350.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "G1.1 GRAPHICS DEBUG"
+
+[node name="FpsLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "FPS: 60"
+
+[node name="ResLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Render: 1920x1080 (100%)"
+
+[node name="AssetLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "PBR Tex: 0/9 | Models: 0/8"
+
+[node name="QualityRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBox/QualityRow"]
+layout_mode = 2
+text = "Quality: "
+
+[node name="QualityOption" type="OptionButton" parent="Panel/VBox/QualityRow"]
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+
+[node name="ShadowCheck" type="CheckBox" parent="Panel/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "Shadows (Bóng đổ)"
+
+[node name="AOCheck" type="CheckBox" parent="Panel/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "Ambient Occlusion (SSAO)"
+
+[node name="ExpRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBox/ExpRow"]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "Exposure"
+
+[node name="ExpSlider" type="HSlider" parent="Panel/VBox/ExpRow"]
+custom_minimum_size = Vector2(160, 28)
+layout_mode = 2
+min_value = 0.5
+max_value = 1.5
+step = 0.02
+value = 0.92
+
+[node name="ExpVal" type="Label" parent="Panel/VBox/ExpRow"]
+layout_mode = 2
+text = "0.92"
+
+[node name="SatRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBox/SatRow"]
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+text = "Saturation"
+
+[node name="SatSlider" type="HSlider" parent="Panel/VBox/SatRow"]
+custom_minimum_size = Vector2(160, 28)
+layout_mode = 2
+min_value = 0.5
+max_value = 1.3
+step = 0.02
+value = 0.84
+
+[node name="SatVal" type="Label" parent="Panel/VBox/SatRow"]
+layout_mode = 2
+text = "0.84"
