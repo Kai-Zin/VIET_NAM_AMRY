@@ -25,6 +25,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Link Godot Export Templates
+        run: |
+          mkdir -p "$HOME/.local/share/godot"
+          if [ -d "/root/.local/share/godot/export_templates" ] && [ ! -e "$HOME/.local/share/godot/export_templates" ]; then
+            ln -s /root/.local/share/godot/export_templates "$HOME/.local/share/godot/export_templates"
+          fi
+
       - name: Setup Debug Keystore
         run: |
           mkdir -p "$HOME/.android"
@@ -67,6 +74,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Link Godot Export Templates
+        run: |
+          mkdir -p "$HOME/.local/share/godot"
+          if [ -d "/root/.local/share/godot/export_templates" ] && [ ! -e "$HOME/.local/share/godot/export_templates" ]; then
+            ln -s /root/.local/share/godot/export_templates "$HOME/.local/share/godot/export_templates"
+          fi
 
       - name: Import Godot Resources
         run: |
